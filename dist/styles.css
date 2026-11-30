@@ -14,3 +14,4 @@
 @media(max-width:600px){.flow li:not(:last-child):after{right:auto;top:auto;bottom:-48px;left:34%;width:92px;transform:rotate(70deg)}.flow li:nth-child(even):after{top:auto;bottom:-48px;left:48%;transform:rotate(110deg)}.plan-price b{font-size:70px}.voice-stories article{padding:40px 25px}.voice-source{text-align:left;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.flow li:not(:last-child):after{animation:none}}
 .hero-note{font-weight:400;letter-spacing:.08em;transform:rotate(-6deg);text-shadow:1px 1px 0 #fff,-1px 1px 0 #fff}
+@media(min-width:901px){.hero-title{left:3.5vw;top:auto;bottom:8vh;width:min(270px,26vw);writing-mode:horizontal-tb;transform:none;padding:8px 12px;line-height:1.55}}
