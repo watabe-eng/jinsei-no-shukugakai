@@ -1,50 +1,9 @@
-const menuButton = document.querySelector('.menu-button');
-const nav = document.querySelector('#global-nav');
-
-menuButton.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!open));
-  menuButton.querySelector('.visually-hidden').textContent = open ? 'メニューを開く' : 'メニューを閉じる';
-  nav.classList.toggle('is-open', !open);
-});
-
-nav.addEventListener('click', event => {
-  if (event.target.matches('a')) {
-    nav.classList.remove('is-open');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.querySelector('.visually-hidden').textContent = 'メニューを開く';
-  }
-});
-
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (reduceMotion || !('IntersectionObserver' in window)) {
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
-} else {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-}
-
-const copyButton = document.querySelector('#copy-note');
-const status = document.querySelector('#contact-status');
-copyButton.addEventListener('click', async () => {
-  const selected = [...document.querySelectorAll('.consultation-card input:checked')].map(input => `・${input.value}`);
-  if (!selected.length) {
-    status.textContent = '相談したいことを一つ以上選んでください。';
-    return;
-  }
-  const note = `生前葬について相談したいこと\n\n${selected.join('\n')}`;
-  try {
-    await navigator.clipboard.writeText(note);
-    status.textContent = '相談用のメモをコピーしました。';
-    copyButton.textContent = 'コピーしました';
-  } catch {
-    status.textContent = note.replaceAll('\n', '　');
-  }
-});
+const header=document.querySelector('.global-header');
+const menu=document.querySelector('.menu');
+const nav=document.querySelector('#nav');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>20),{passive:true});
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
+nav.addEventListener('click',e=>{if(e.target.matches('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced||!('IntersectionObserver'in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}else{const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
+document.querySelector('#make-note').addEventListener('click',async()=>{const note='人生の祝賀会について相談したいこと\n\n・会いたい人\n・過ごしたい場所\n・伝えたいこと\n・人数や費用について';const status=document.querySelector('#status');try{await navigator.clipboard.writeText(note);status.textContent='相談用のメモをコピーしました。'}catch{status.textContent='相談メモ：会いたい人／場所／伝えたいこと／人数や費用'}});
